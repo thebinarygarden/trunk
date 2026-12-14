@@ -2,26 +2,61 @@
   "title": "a restaurant pos for the laptop you have.",
   "features": {
     "title": "how it works.",
-    "items": [
-      {
+    "tour": {
+      "orders": {
+        "title": "from the tablet to the kitchen, live",
+        "body": "any device on the same wifi opens a link from the laptop, nothing to install. orders reach the kitchen screen the moment they are sent.",
+        "list": [
+          "every ticket shows what to leave out, add or put on the side.",
+          "dine in, to go or delivery on each order.",
+          "a timer on every ticket, and an all day count of what is left to cook."
+        ]
+      },
+      "books": {
+        "title": "sales and inventory, counted for you",
+        "body": "orders, gross and food cost by day, week or month. every order takes its ingredients out of stock.",
+        "list": [
+          "tap a day to see its orders.",
+          "food cost and waste, taken from what each order used.",
+          "log deliveries and counts; anything missing shows as short."
+        ]
+      },
+      "server": {
         "title": "the laptop is the server",
-        "body": "install torta on mac, windows or linux. the menu, every order and the sales history stay on that laptop."
+        "body": "install torta on mac, windows or linux. the menu, every order and the sales history stay on that laptop.",
+        "list": [
+          "pair a tablet with a qr code or a six-digit code.",
+          "remove a device to revoke it.",
+          "updates install themselves, with a backup first."
+        ]
+      }
+    },
+    "shots": {
+      "order": {
+        "title": "orders",
+        "alt": "the order screen on a tablet with three items in the cart."
       },
-      {
-        "title": "tablets and phones take orders",
-        "body": "any device on the same wifi opens a link from the laptop. nothing to install."
+      "kitchen": {
+        "title": "kitchen",
+        "alt": "the kitchen screen with six open orders."
       },
+      "sales": {
+        "title": "sales",
+        "alt": "a month of sales with totals and a chart of orders by day."
+      },
+      "inventory": {
+        "title": "inventory",
+        "alt": "the inventory list with stock on hand, value and the last count."
+      },
+      "server": {
+        "title": "laptop",
+        "alt": "the laptop's overview with its wifi address and two paired tablets."
+      }
+    },
+    "items": [
       {
         "title": "works without internet",
         "body": "ordering and the kitchen run over your own wifi. a binary garden account is optional."
-      },
-      {
-        "title": "pair with a code",
-        "body": "scan a qr code or type a six-digit code. remove a device to revoke it."
-      },
-      {
-        "title": "live kitchen screen",
-        "body": "orders reach the kitchen the moment they are sent, on any tablet."
       },
       {
         "title": "free and open source",

@@ -1,4 +1,6 @@
+import Image from 'next/image';
 import { Button } from '@binarygarden/flora/form';
+import { Feature, ShotStack } from '@binarygarden/flora/marketing';
 import { Card } from '@binarygarden/flora/ui';
 import { IconGithub } from '@binarygarden/flora/icons';
 import { DesktopDownloads } from '@/components/product/desktop-downloads';
@@ -23,9 +25,50 @@ const links = {
   linux: download('torta-linux.AppImage'),
 };
 
+// Screenshots live in public/torta as <file>-light.png and <file>-dark.png.
+const tablet = { width: 2360, height: 1640 };
+const tall = { width: 2560, height: 2140 };
+const files = {
+  order: { file: 'order-cart', ...tablet },
+  kitchen: { file: 'kitchen', width: 2360, height: 1420 },
+  server: { file: 'devices', width: 2560, height: 1600 },
+  sales: { file: 'sales', ...tall },
+  inventory: { file: 'inventory', ...tall },
+};
+
 export async function TortaPage() {
   const { locale, t } = await getI18n();
   const c = copy[locale];
+  // One row of the tour: its words, and its screenshots from back to front.
+  const feature = (
+    point: keyof typeof c.features.tour,
+    names: (keyof typeof files)[],
+    mediaSide?: 'left'
+  ) => (
+    <Feature
+      title={c.features.tour[point].title}
+      subtitle={c.features.tour[point].body}
+      points={c.features.tour[point].list}
+      mediaSide={mediaSide}
+      media={
+        <ShotStack
+          imageAs={Image}
+          labels={t.flora.shots}
+          shots={names.map((name) => {
+            const { file, ...size } = files[name];
+            return {
+              ...c.features.shots[name],
+              ...size,
+              src: {
+                light: `/torta/${file}-light.png`,
+                dark: `/torta/${file}-dark.png`,
+              },
+            };
+          })}
+        />
+      }
+    />
+  );
   return (
     <ProductPage
       product={torta}
@@ -49,10 +92,15 @@ export async function TortaPage() {
       }
     >
       <ProductSection title={c.features.title}>
-        <div className="feature-grid">
-          {c.features.items.map((f) => (
-            <Card key={f.title} title={f.title} description={f.body} />
-          ))}
+        <div className="tour">
+          {feature('orders', ['kitchen', 'order'])}
+          {feature('books', ['sales', 'inventory'], 'left')}
+          {feature('server', ['server'])}
+          <div className="tour-cards">
+            {c.features.items.map((f) => (
+              <Card key={f.title} title={f.title} description={f.body} />
+            ))}
+          </div>
         </div>
       </ProductSection>
     </ProductPage>

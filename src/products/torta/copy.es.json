@@ -2,26 +2,61 @@
   "title": "un punto de venta para la laptop que ya tienes.",
   "features": {
     "title": "cómo funciona.",
-    "items": [
-      {
+    "tour": {
+      "orders": {
+        "title": "de la tableta a la cocina, en vivo",
+        "body": "cualquier dispositivo en el mismo wifi abre un enlace de la laptop, sin instalar nada. las órdenes llegan a la pantalla de cocina en cuanto se envían.",
+        "list": [
+          "cada ticket muestra qué quitar, agregar o servir aparte.",
+          "para comer aquí, para llevar o a domicilio en cada orden.",
+          "un cronómetro en cada ticket y un conteo de todo lo que falta por preparar."
+        ]
+      },
+      "books": {
+        "title": "ventas e inventario, contados por ti",
+        "body": "órdenes, venta bruta y costo de comida por día, semana o mes. cada orden descuenta sus ingredientes.",
+        "list": [
+          "toca un día para ver sus órdenes.",
+          "costo de comida y merma, según lo que usó cada orden.",
+          "registra entregas y conteos; lo que falte aparece como faltante."
+        ]
+      },
+      "server": {
         "title": "la laptop es el servidor",
-        "body": "instala torta en mac, windows o linux. el menú, cada orden y el historial de ventas se quedan en esa laptop."
+        "body": "instala torta en mac, windows o linux. el menú, cada orden y el historial de ventas se quedan en esa laptop.",
+        "list": [
+          "vincula una tableta con un código qr o de seis dígitos.",
+          "quita un dispositivo para revocarlo.",
+          "las actualizaciones se instalan solas, con un respaldo antes."
+        ]
+      }
+    },
+    "shots": {
+      "order": {
+        "title": "órdenes",
+        "alt": "la pantalla de órdenes en una tableta con tres productos en la cuenta."
       },
-      {
-        "title": "tabletas y teléfonos toman órdenes",
-        "body": "cualquier dispositivo en el mismo wifi abre un enlace de la laptop. no hay nada que instalar."
+      "kitchen": {
+        "title": "cocina",
+        "alt": "la pantalla de cocina con seis órdenes abiertas."
       },
+      "sales": {
+        "title": "ventas",
+        "alt": "un mes de ventas con totales y una gráfica de órdenes por día."
+      },
+      "inventory": {
+        "title": "inventario",
+        "alt": "la lista de inventario con existencias, valor y el último conteo."
+      },
+      "server": {
+        "title": "laptop",
+        "alt": "el resumen de la laptop con su dirección wifi y dos tabletas vinculadas."
+      }
+    },
+    "items": [
       {
         "title": "funciona sin internet",
         "body": "las órdenes y la cocina funcionan en tu propio wifi. una cuenta de binary garden es opcional."
-      },
-      {
-        "title": "vincula con un código",
-        "body": "escanea un código qr o escribe un código de seis dígitos. quita un dispositivo para revocarlo."
-      },
-      {
-        "title": "pantalla de cocina en vivo",
-        "body": "las órdenes llegan a la cocina en cuanto se envían, en cualquier tableta."
       },
       {
         "title": "gratis y de código abierto",
