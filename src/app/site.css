@@ -112,10 +112,22 @@
   object-fit: cover;
   display: block;
 }
-.feature-grid {
+/* a product's points, flora Features with room between them, then a centred
+   pair of cards with no picture */
+.tour {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-20);
+}
+.tour-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+}
+.tour-cards > * {
+  flex: 0 1 360px;
 }
 /* the last section needs room before the footer */
 .product > .section:last-child {

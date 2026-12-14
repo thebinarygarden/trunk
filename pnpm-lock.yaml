@@ -176,8 +176,8 @@ importers:
         specifier: 0.4.2
         version: 0.4.2
       '@binarygarden/flora':
-        specifier: ^0.1.6
-        version: 0.1.6(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: ^0.1.8
+        version: 0.1.8(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       better-auth:
         specifier: ^1.7.4
         version: 1.7.4(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@types/node@24.13.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(pg@8.23.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -389,8 +389,8 @@ packages:
   '@better-fetch/fetch@1.3.1':
     resolution: {integrity: sha512-ABkD1WhyfPZprKRQI3bhATjeiFuNWC9PXhfGWqL+sg/gKrM977oFrYkdb4msM3hgUGonr7KlOsOFT5TU2rht9g==}
 
-  '@binarygarden/flora@0.1.6':
-    resolution: {integrity: sha512-kkxNwQq1YjoaW3HIBkrZ/xNHLjRguSR7n3DeSGq3fkcmQnCmNeUm1UzhMdsvGITOMtq/3RPekpzhXU+Gx92OUA==}
+  '@binarygarden/flora@0.1.8':
+    resolution: {integrity: sha512-zLL8sBTZ/QDlQbazPmViM49nZypZANpFIjVfYPpPtb954A44OfjyvXRUZgkF5v6N6Q0nttJnMv3nwYMrmAZlpg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -2551,7 +2551,7 @@ snapshots:
 
   '@better-fetch/fetch@1.3.1': {}
 
-  '@binarygarden/flora@0.1.6(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@binarygarden/flora@0.1.8(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)

@@ -3,7 +3,8 @@
   "flora": {
     "theme": { "theme": "tema", "light": "claro", "dark": "oscuro", "system": "sistema" },
     "header": { "open": "abrir menú", "close": "cerrar menú" },
-    "copy": { "copy": "copiar", "copied": "copiado", "value": "valor" }
+    "copy": { "copy": "copiar", "copied": "copiado", "value": "valor" },
+    "shots": { "enlarge": "ver más grande", "close": "cerrar", "previous": "anterior", "next": "siguiente" }
   },
   "nav": {
     "github": "github",
