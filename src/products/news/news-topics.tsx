@@ -47,7 +47,10 @@ export function NewsTopics({
     const link = (event.target as Element).closest<HTMLElement>('[data-topic]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    show(link.dataset.topic as Topic, link.dataset.story);
+    const { topic, story } = link.dataset;
+    // The selected story again: unselect it.
+    const again = topic === shown.topic && story === shown.story;
+    show(topic as Topic, again ? undefined : story);
   };
 
   return (
