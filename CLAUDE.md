@@ -44,6 +44,15 @@ and breaks every hook. It never reaches production; Docker installs from the reg
 - `pnpm build` warning about the default secret is expected; at runtime a missing
   `BETTER_AUTH_SECRET` fails fast.
 
+## News
+
+The news project page (`/projects/news`, `src/products/news/`) shows
+the daily briefing that shed's news job writes to the private bucket
+`binarygarden-news`. `src/lib/news.ts` reads it as `trunk-runtime` (read-only); locally it
+uses your own Google sign-in (`gcloud auth application-default login`). The paths, file
+shapes and topic ids there are a contract with `shed/src/shed/jobs/news/files.py`:
+change both together. A file from an earlier day never changes, so it is kept in memory.
+
 ## Styling
 
 flora tokens and components only, no Tailwind and no hardcoded colors. Page scaffolding

@@ -14,6 +14,23 @@
     "signIn": "iniciar sesión",
     "legal": "© 2026 binary garden · agpl"
   },
+  "news": {
+    "topics": {
+      "general": "titulares",
+      "world": "mundo",
+      "business": "economía",
+      "technology": "tecnología",
+      "science": "ciencia",
+      "health": "salud",
+      "sports": "deportes",
+      "entertainment": "cultura"
+    },
+    "thoughts": "reflexiones del día",
+    "note": "nota",
+    "since": "en desarrollo desde el {date}",
+    "skipped": "hoy no hay nada que contar aquí.",
+    "none": "todavía no hay noticias."
+  },
   "home": {
     "subtitle": "el hogar de cada producto de binary garden. gratis, de código abierto, hecho con cariño.",
     "explore": "explorar",
