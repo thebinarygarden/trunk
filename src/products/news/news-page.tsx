@@ -86,7 +86,7 @@ export async function NewsPage({
       actions={
         <Button
           variant="secondary"
-          href="https://github.com/thebinarygarden/shed"
+          href="https://github.com/thebinarygarden/shed/tree/main/src/shed/jobs/news"
           iconLeft={<IconGithub size={16} />}
         >
           {t.product.source}
