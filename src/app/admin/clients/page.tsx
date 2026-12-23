@@ -1,18 +1,16 @@
-import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { Card } from '@binarygarden/flora/ui';
 import { AuthCard } from '@/components/auth/auth-card';
 import { CreateClientForm } from '@/app/admin/clients/create-client-form';
-import { adminUserIds, auth } from '@/lib/auth';
+import { getOAuthClients, getSession } from '@/lib/auth-service';
 import { getI18n } from '@/lib/i18n';
 
 // Apps that sign users in through Binary Garden (e.g. flora.app) are registered here.
 export default async function ClientsPage() {
-  const requestHeaders = await headers();
-  const session = await auth.api.getSession({ headers: requestHeaders });
-  if (!session || !adminUserIds.includes(session.user.id)) notFound();
+  const session = await getSession();
+  if (!session?.isAdmin) notFound();
 
-  const clients = await auth.api.getOAuthClients({ headers: requestHeaders });
+  const clients = await getOAuthClients();
   const { t } = await getI18n();
 
   return (

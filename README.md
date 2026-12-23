@@ -4,24 +4,13 @@ The codebase that runs on `binarygarden.com`: the Binary Garden site and central
 
 ## Getting Started
 
-Requires Node.js 24, pnpm, and Docker. The site is also the Binary Garden auth server, so it needs a PostgreSQL database; for local development that runs in Docker.
-
-### Database
-```bash
-docker compose up -d     # start Postgres in the background (first run downloads the image)
-docker compose down      # stop it; your data is kept
-docker compose down -v   # stop it and delete all local data (fresh start)
-docker compose ps        # is it running? (should say "healthy")
-docker compose logs db   # Postgres logs
-```
-Postgres listens on `localhost:5433` (user `postgres`, password `postgres`, database `trunk`), which is what `DATABASE_URL` in `.env.example` points to. Use those details to connect with a database GUI.
+Requires Node.js 24 and pnpm. Sign-in is handled by the private `auth` service; to use sign-in locally, run it beside trunk (see `../auth/README.md`). The rest of the site works without it.
 
 ### PNPM
-Start the database first, then:
 ```bash
-cp .env.example .env   # first time only; then set BETTER_AUTH_SECRET (openssl rand -base64 32)
+cp .env.example .env   # first time only
 pnpm i
-pnpm dev     # start the dev server; auth tables are created on startup
+pnpm dev     # start the dev server
 pnpm build   # production build
 pnpm lint    # eslint
 ```
@@ -33,13 +22,13 @@ To try unreleased changes from a sibling `../flora` checkout, `pnpm sync:flora` 
 docker build -t bg_image .
 docker run -p 3000:3000 --env-file .env bg_image
 ```
-Inside the container, `localhost` is the container itself: point `DATABASE_URL` at `host.docker.internal:5433`.
+Inside the container, `localhost` is the container itself: point `AUTH_SERVICE_URL` at `http://host.docker.internal:3001`.
 
 Regardless of how you run the service, open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 ## Content
 
-Products shown on the home page are listed in `src/products/index.ts`. Each one has its own directory there (metadata, copy, page) and a route at `src/app/projects/<slug>/`; the shared page frame is `src/components/product/`.
+Products shown on the home page are listed in `src/products/index.ts`. Each one has its own directory there (metadata, copy, page) and a route at `src/app/projects/<slug>/`; the shared page frame is `src/components/product/`. A product with its own site (news, flora) has only its metadata, with a `url` that its card links to.
 
 ## Deployment
 

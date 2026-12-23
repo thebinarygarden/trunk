@@ -33,18 +33,3 @@ export async function getI18n() {
     : fromAcceptLanguage((await headers()).get('accept-language'));
   return { locale, t: dictionaries[locale] };
 }
-
-/**
- * For Better Auth callbacks, which get the raw request (or none, when called
- * from the server API). Falls back to English.
- */
-export function dictionaryFor(request?: Request) {
-  if (!request) return dictionaries.en;
-  const saved = request.headers
-    .get('cookie')
-    ?.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=(\\w+)`))?.[1];
-  const locale = isLocale(saved)
-    ? saved
-    : fromAcceptLanguage(request.headers.get('accept-language'));
-  return dictionaries[locale];
-}

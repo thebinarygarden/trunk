@@ -2,7 +2,7 @@
 import { Button } from '@binarygarden/flora/form';
 import { IconGithub } from '@binarygarden/flora/icons';
 import { authClient } from '@/lib/auth-client';
-import type { SocialProvider } from '@/lib/auth';
+import type { SocialProvider } from '@/lib/auth-service';
 import { format } from '@/lib/format';
 import type { Dict } from '@/lib/i18n';
 
