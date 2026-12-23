@@ -4,9 +4,10 @@ import { AuthCard } from '@/components/auth/auth-card';
 import { CreateClientForm } from '@/app/admin/clients/create-client-form';
 import { getOAuthClients, getSession } from '@/lib/auth-service';
 import { getI18n } from '@/lib/i18n';
+import { withAuthService } from '@/components/auth/with-auth-service';
 
 // Apps that sign users in through Binary Garden (e.g. flora.app) are registered here.
-export default async function ClientsPage() {
+export default withAuthService(async function ClientsPage() {
   const session = await getSession();
   if (!session?.isAdmin) notFound();
 
@@ -37,4 +38,4 @@ export default async function ClientsPage() {
       </div>
     </AuthCard>
   );
-}
+});

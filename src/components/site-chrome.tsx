@@ -14,11 +14,7 @@ const footerLinks = (t: Dict) => [
   { label: t.nav.terms, href: '/terms' },
 ];
 
-/**
- * The account icon: your account when signed in, sign in when not. It only
- * picks a link, so the cookie being there is enough, and public pages never
- * wait on the auth service.
- */
+/** The account icon: your account when the session cookie is present, sign in when not. */
 async function AccountButton() {
   const session = getSessionCookie(await headers());
   const { t } = await getI18n();

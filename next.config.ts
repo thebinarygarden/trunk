@@ -2,8 +2,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
-  // news and flora have their own sites now; their old pages lead there. The
-  // query goes along, so a link to a day's topic and story still lands on it.
+  // The news and flora paths redirect to their own sites, keeping the query.
   async redirects() {
     return [
       {

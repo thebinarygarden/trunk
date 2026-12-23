@@ -4,19 +4,13 @@ import { Readable } from 'node:stream';
 import { cache } from 'react';
 import { headers } from 'next/headers';
 
-// Trunk holds no database, secret or signing key: the auth service does. This
-// is how trunk's server side reaches it. Browsers never do; they talk to
-// /api/auth on this site, which forwards (see app/api/auth/[...all]/route.ts).
+// Trunk's server-side client for the auth service.
 
 const authUrl = () => process.env.AUTH_SERVICE_URL ?? 'http://localhost:3001';
 
 let token: { value: string; expires: number } | undefined;
 
-/**
- * Proof to Cloud Run that the caller is trunk: a Google identity token for
- * trunk's own account, from the metadata server. None off Cloud Run, where
- * the auth service runs open on localhost.
- */
+/** Trunk's Google identity token, which Cloud Run requires. None off Cloud Run. */
 async function identityToken() {
   if (!process.env.K_SERVICE) return;
   if (token && token.expires > Date.now()) return token.value;
@@ -25,7 +19,7 @@ async function identityToken() {
     { headers: { 'Metadata-Flavor': 'Google' }, cache: 'no-store' }
   );
   if (!response.ok) throw new Error(`identity token: ${response.status}`);
-  // Tokens last an hour; ask again a little before that.
+  // Tokens last an hour.
   token = { value: await response.text(), expires: Date.now() + 55 * 60_000 };
   return token.value;
 }
@@ -39,11 +33,7 @@ const dropped = [
   'x-auth-client-ip',
 ];
 
-/**
- * A request's headers as the auth service should see them: the visitor's own
- * (cookie, origin, authorization, language), minus anything that could pass
- * for trunk's word, plus where the visitor really is.
- */
+/** The visitor's headers, with the forwarding headers replaced by trunk's own. */
 export function forwardedHeaders(incoming: Headers) {
   const out = new Headers();
   incoming.forEach((value, name) => {
@@ -53,29 +43,31 @@ export function forwardedHeaders(incoming: Headers) {
   });
   const host = incoming.get('host');
   if (host) out.set('x-forwarded-host', host);
-  // Cloud Run sets the proto; locally there is none and the site is plain http.
   out.set('x-forwarded-proto', incoming.get('x-forwarded-proto') ?? 'http');
-  // Cloud Run appends the address it saw to whatever the client sent, so the
-  // last entry is the real one.
+  // The last entry is the one Cloud Run added.
   const ip = incoming.get('x-forwarded-for')?.split(',').pop()?.trim();
   if (ip) out.set('x-auth-client-ip', ip);
   return out;
 }
 
+/** Thrown when the auth service cannot be reached. */
+export class AuthServiceDown extends Error {
+  constructor() {
+    super(`auth service is not running at ${authUrl()}`);
+  }
+}
+
 /**
- * One request to the auth service. Redirects come back as they are.
- *
- * Sent with node's http client, not fetch: fetch stamps every request with
- * `sec-fetch-mode: cors`, and the auth service reads the browser's own value
- * to tell a page navigation (answer with a redirect) from a script's call
- * (answer with JSON).
+ * One request to the auth service. Redirects are not followed.
+ * Uses node's http client because fetch overwrites `sec-fetch-mode`, which
+ * the auth service reads.
  */
 export async function authFetch(
   path: string,
   init: { method?: string; headers: Headers; body?: ArrayBuffer | string }
 ): Promise<Response> {
   const idToken = await identityToken();
-  // Not `authorization`: OAuth clients use that header for their own credentials.
+  // `authorization` is left for OAuth clients' own credentials.
   if (idToken) init.headers.set('x-serverless-authorization', `Bearer ${idToken}`);
   const url = new URL(path, authUrl());
   const client = url.protocol === 'https:' ? https : http;
@@ -86,11 +78,11 @@ export async function authFetch(
       (answer) => {
         const answered = new Headers();
         for (const [name, value] of Object.entries(answer.headers)) {
-          // these describe the connection to the auth service, not the answer
+          // connection headers are not passed on
           if (['connection', 'keep-alive', 'transfer-encoding'].includes(name)) {
             continue;
           }
-          // one header per value, so several Set-Cookie stay several
+          // one header per value, for Set-Cookie
           for (const one of [value ?? []].flat()) answered.append(name, one);
         }
         const status = answer.statusCode ?? 502;
@@ -104,7 +96,7 @@ export async function authFetch(
         );
       }
     );
-    request.on('error', reject);
+    request.on('error', () => reject(new AuthServiceDown()));
     request.end(init.body === undefined ? undefined : Buffer.from(init.body as ArrayBuffer));
   });
 }

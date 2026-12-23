@@ -6,8 +6,9 @@ import { Passkeys, SignOutButton } from '@/components/auth/account-actions';
 import { getSession } from '@/lib/auth-service';
 import { format } from '@/lib/format';
 import { getI18n } from '@/lib/i18n';
+import { withAuthService } from '@/components/auth/with-auth-service';
 
-export default async function AccountPage() {
+export default withAuthService(async function AccountPage() {
   const session = await getSession();
   if (!session) redirect('/sign-in');
   const { user } = session;
@@ -34,4 +35,4 @@ export default async function AccountPage() {
       </div>
     </AuthCard>
   );
-}
+});

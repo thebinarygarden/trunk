@@ -4,10 +4,11 @@ import { ConsentButtons } from '@/components/auth/consent-buttons';
 import { getOAuthClientPublic, getSession } from '@/lib/auth-service';
 import { format } from '@/lib/format';
 import { getI18n } from '@/lib/i18n';
+import { withAuthService } from '@/components/auth/with-auth-service';
 
 // The OAuth provider sends signed-in users here with ?client_id=...&scope=... when an
 // app that isn't marked first-party (skip_consent) asks for access.
-export default async function ConsentPage({
+export default withAuthService(async function ConsentPage({
   searchParams,
 }: {
   searchParams: Promise<{ client_id?: string; scope?: string }>;
@@ -39,4 +40,4 @@ export default async function ConsentPage({
       </div>
     </AuthCard>
   );
-}
+});

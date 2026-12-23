@@ -36,6 +36,7 @@
   },
   "auth": {
     "back": "volver a binary garden",
+    "unavailable": "el inicio de sesión no está disponible ahora. inténtalo de nuevo en un momento.",
     "or": "o",
     "name": "nombre",
     "email": "correo",

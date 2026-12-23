@@ -45,10 +45,7 @@ jobs:
           tags: us-central1-docker.pkg.dev/binarygarden/bg-images/${{ env.IMAGE }}:${{ github.sha }}
           no-cache: true
 
-      # Trunk has no secrets and no database: the auth service holds them, and
-      # trunk-runtime's one power is to call it. The three clearing flags undo
-      # what trunk had before the split; they change nothing after the first
-      # deploy and can then be removed.
+      # Runs as trunk-runtime, with the auth service's address as its only setting.
       - name: Deploy to Google Cloud Run
         run: |
           gcloud run deploy trunk \

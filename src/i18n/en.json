@@ -36,6 +36,7 @@
   },
   "auth": {
     "back": "back to binary garden",
+    "unavailable": "sign in is unavailable right now. try again in a moment.",
     "or": "or",
     "name": "name",
     "email": "email",
