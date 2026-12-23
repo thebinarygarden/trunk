@@ -20,7 +20,7 @@ export default async function BGContent() {
             video={p.video}
             glyph={Logo ? <Logo size={80} /> : p.name.slice(0, 2)}
             meta={p.isLive ? t.home.live : t.home.inProgress}
-            href={`/projects/${p.slug}`}
+            href={p.url ?? `/projects/${p.slug}`}
           />
         ))}
       </div>

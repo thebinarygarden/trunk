@@ -14,23 +14,6 @@
     "signIn": "iniciar sesión",
     "legal": "© 2026 binary garden · agpl"
   },
-  "news": {
-    "topics": {
-      "general": "titulares",
-      "world": "mundo",
-      "business": "economía",
-      "technology": "tecnología",
-      "science": "ciencia",
-      "health": "salud",
-      "sports": "deportes",
-      "entertainment": "cultura"
-    },
-    "thoughts": "reflexiones del día",
-    "note": "nota",
-    "since": "en desarrollo desde el {date}",
-    "skipped": "hoy no hay nada que contar aquí.",
-    "none": "todavía no hay noticias."
-  },
   "home": {
     "subtitle": "el hogar de cada producto de binary garden. gratis, de código abierto, hecho con cariño.",
     "explore": "explorar",
@@ -53,6 +36,7 @@
   },
   "auth": {
     "back": "volver a binary garden",
+    "unavailable": "el inicio de sesión no está disponible ahora. inténtalo de nuevo en un momento.",
     "or": "o",
     "name": "nombre",
     "email": "correo",
@@ -149,11 +133,5 @@
   "legal": {
     "privacy": "privacidad · binary garden",
     "terms": "términos · binary garden"
-  },
-  "email": {
-    "resetSubject": "Restablece tu contraseña de Binary Garden",
-    "resetBody": "Restablece tu contraseña: {url}",
-    "verifySubject": "Verifica tu correo de Binary Garden",
-    "verifyBody": "Verifica tu correo: {url}"
   }
 }

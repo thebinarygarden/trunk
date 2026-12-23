@@ -1,15 +1,15 @@
-import { headers } from 'next/headers';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { CopyableText } from '@binarygarden/flora/ui';
 import { AuthCard } from '@/components/auth/auth-card';
 import { Passkeys, SignOutButton } from '@/components/auth/account-actions';
-import { adminUserIds, auth } from '@/lib/auth';
+import { getSession } from '@/lib/auth-service';
 import { format } from '@/lib/format';
 import { getI18n } from '@/lib/i18n';
+import { withAuthService } from '@/components/auth/with-auth-service';
 
-export default async function AccountPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
+export default withAuthService(async function AccountPage() {
+  const session = await getSession();
   if (!session) redirect('/sign-in');
   const { user } = session;
   const { t } = await getI18n();
@@ -26,7 +26,7 @@ export default async function AccountPage() {
           />
         </section>
         <Passkeys t={t.auth} />
-        {adminUserIds.includes(user.id) && (
+        {session.isAdmin && (
           <Link href="/admin/clients" className="auth-note">
             {t.auth.account.manageClients}
           </Link>
@@ -35,4 +35,4 @@ export default async function AccountPage() {
       </div>
     </AuthCard>
   );
-}
+});

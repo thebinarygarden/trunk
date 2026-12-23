@@ -1,7 +1,6 @@
 'use server';
 import { refresh } from 'next/cache';
-import { headers } from 'next/headers';
-import { auth } from '@/lib/auth';
+import { createOAuthClient } from '@/lib/auth-service';
 
 export type CreateClientState = { clientId?: string; clientSecret?: string; error?: string };
 
@@ -11,16 +10,13 @@ export async function createClient(_prev: CreateClientState, form: FormData): Pr
         // A public client (desktop/mobile app) cannot keep a secret, so it gets none and
         // must use PKCE; the provider then ignores the port on loopback redirect uris.
         const publicClient = form.get('publicClient') === 'on';
-        const client = await auth.api.adminCreateOAuthClient({
-            headers: await headers(),
-            body: {
-                client_name: String(form.get('name')),
-                redirect_uris: String(form.get('redirectUris')).split(/\s+/).filter(Boolean),
-                skip_consent: form.get('firstParty') === 'on',
-                ...(publicClient
-                    ? { token_endpoint_auth_method: 'none', require_pkce: true, application_type: 'native' }
-                    : {}),
-            },
+        const client = await createOAuthClient({
+            client_name: String(form.get('name')),
+            redirect_uris: String(form.get('redirectUris')).split(/\s+/).filter(Boolean),
+            skip_consent: form.get('firstParty') === 'on',
+            ...(publicClient
+                ? { token_endpoint_auth_method: 'none', require_pkce: true, application_type: 'native' }
+                : {}),
         });
         refresh();
         return { clientId: client.client_id, clientSecret: client.client_secret };

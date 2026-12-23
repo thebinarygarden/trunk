@@ -1,27 +1,23 @@
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { AuthCard } from '@/components/auth/auth-card';
 import { ConsentButtons } from '@/components/auth/consent-buttons';
-import { auth } from '@/lib/auth';
+import { getOAuthClientPublic, getSession } from '@/lib/auth-service';
 import { format } from '@/lib/format';
 import { getI18n } from '@/lib/i18n';
+import { withAuthService } from '@/components/auth/with-auth-service';
 
 // The OAuth provider sends signed-in users here with ?client_id=...&scope=... when an
 // app that isn't marked first-party (skip_consent) asks for access.
-export default async function ConsentPage({
+export default withAuthService(async function ConsentPage({
   searchParams,
 }: {
   searchParams: Promise<{ client_id?: string; scope?: string }>;
 }) {
   const { client_id, scope } = await searchParams;
-  const requestHeaders = await headers();
-  const session = await auth.api.getSession({ headers: requestHeaders });
+  const session = await getSession();
   if (!session || !client_id) redirect('/sign-in');
 
-  const client = await auth.api.getOAuthClientPublic({
-    query: { client_id },
-    headers: requestHeaders,
-  });
+  const client = await getOAuthClientPublic(client_id);
   const { t } = await getI18n();
   const scopes: Record<string, string> = t.auth.consent.scopes;
   const appName = client.client_name ?? t.auth.consent.anApp;
@@ -44,4 +40,4 @@ export default async function ConsentPage({
       </div>
     </AuthCard>
   );
-}
+});

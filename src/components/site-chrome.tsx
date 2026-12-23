@@ -3,7 +3,7 @@ import { BGFooter } from '@binarygarden/flora/bg';
 import { ThemeToggleButton } from '@binarygarden/flora/theme';
 import { IconButton } from '@binarygarden/flora/form';
 import { IconAccount, IconBGLogo } from '@binarygarden/flora/icons';
-import { auth } from '@/lib/auth';
+import { getSessionCookie } from 'better-auth/cookies';
 import { headers } from 'next/headers';
 import { getI18n, type Dict } from '@/lib/i18n';
 import { LocaleToggle } from '@/components/locale-toggle';
@@ -14,9 +14,9 @@ const footerLinks = (t: Dict) => [
   { label: t.nav.terms, href: '/terms' },
 ];
 
-/** The account icon: your account when signed in, sign in when not. */
+/** The account icon: your account when the session cookie is present, sign in when not. */
 async function AccountButton() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = getSessionCookie(await headers());
   const { t } = await getI18n();
   return (
     <IconButton
