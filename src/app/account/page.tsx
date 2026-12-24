@@ -32,14 +32,20 @@ export default withAuthService(async function AccountPage() {
       </div>
       <h1>{format(a.hi, { name: user.name })}</h1>
       <div className="account-sections">
-        <Card title={a.profile} description={user.email} padding="lg">
-          <div className="account-body">
+        <Card variant="sunken" padding="lg">
+          <div className="account-profile">
             <NameForm name={user.name} t={t.auth} />
+            <CopyableText
+              label={t.auth.email}
+              value={user.email}
+              labels={t.flora.copy}
+            />
             <CopyableText
               label={a.userId}
               value={user.id}
               labels={t.flora.copy}
             />
+            <SignOutButton t={t.auth} />
           </div>
         </Card>
         <Card title={a.passkeys} description={a.passkeysNote} padding="lg">
@@ -56,15 +62,6 @@ export default withAuthService(async function AccountPage() {
             </div>
           </Card>
         )}
-        <Card
-          title={a.session}
-          description={format(a.signedInAs, { email: user.email })}
-          padding="lg"
-        >
-          <div className="account-body">
-            <SignOutButton t={t.auth} />
-          </div>
-        </Card>
         <Card title={a.delete.title} description={a.delete.note} padding="lg">
           <div className="account-body">
             <DeleteAccount email={user.email} t={t.auth} />

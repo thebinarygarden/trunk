@@ -273,6 +273,17 @@
 .account-body > .auth-list {
   width: 100%;
 }
+/* the unlabeled first section: name, email, user id, sign out */
+.account-profile {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+/* a long value scrolls inside its field instead of widening the card */
+.account-profile > .fl-copy {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
 /* the name field with its save button beside it */
 .account-name {
   display: flex;
