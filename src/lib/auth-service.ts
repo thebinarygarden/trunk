@@ -128,6 +128,8 @@ export interface OAuthClient {
   client_name?: string;
   client_secret?: string;
   redirect_uris: string[];
+  /** 'invite' when only invited emails may sign in */
+  access?: string;
 }
 
 /** The visitor's session, or null when signed out. One call per render. */
@@ -147,3 +149,19 @@ export const getOAuthClientPublic = (clientId: string) =>
   internal<{ client_name?: string }>(
     `/oauth-clients/public?${new URLSearchParams({ client_id: clientId })}`
   );
+
+export interface Grant {
+  id: string;
+  email: string;
+  status: 'invited' | 'active' | 'revoked';
+}
+
+/** Who is invited to an invite-only app. Admins only. */
+export const getGrants = (clientId: string) =>
+  internal<Grant[]>(`/grants?${new URLSearchParams({ client_id: clientId })}`);
+
+export const inviteToApp = (clientId: string, email: string) =>
+  internal<{ ok: true }>('/grants', { clientId, email });
+
+export const revokeGrant = (id: string) =>
+  internal<{ ok: true }>('/grants/revoke', { id });

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Card } from '@binarygarden/flora/ui';
 import { AuthCard } from '@/components/auth/auth-card';
@@ -30,6 +31,11 @@ export default withAuthService(async function ClientsPage() {
                 <div style={{ color: 'var(--text-faint)' }}>
                   {client.redirect_uris.join(', ')}
                 </div>
+                {client.access === 'invite' && (
+                  <Link href={`/admin/clients/${client.client_id}`}>
+                    {t.admin.invitations}
+                  </Link>
+                )}
               </div>
             </Card>
           ))}

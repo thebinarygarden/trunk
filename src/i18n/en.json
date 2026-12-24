@@ -117,6 +117,11 @@
         "offline_access": "stay signed in without asking again"
       }
     },
+    "requestAccess": {
+      "title": "{app} is invite only",
+      "note": "{email} isn't on the list yet. ask the person who told you about {app} for an invitation, then sign in again.",
+      "anApp": "this app"
+    },
     "errors": {
       "generic": "something went wrong.",
       "INVALID_EMAIL_OR_PASSWORD": "wrong email or password.",
@@ -145,7 +150,21 @@
     "copySecret": "copy the secret now — it is not shown again",
     "clientId": "client id",
     "clientSecret": "client secret",
-    "create": "create client"
+    "create": "create client",
+    "inviteOnly": "invite only",
+    "inviteOnlyNote": "only invited emails can sign in to this app",
+    "invitations": "invitations",
+    "invitationsFor": "invitations · {app}",
+    "noInvitations": "nobody is invited yet.",
+    "inviteEmail": "email to invite",
+    "invite": "invite",
+    "revoke": "revoke",
+    "backToClients": "all clients",
+    "status": {
+      "invited": "invited",
+      "active": "active",
+      "revoked": "revoked"
+    }
   },
   "legal": {
     "privacy": "privacy · binary garden",

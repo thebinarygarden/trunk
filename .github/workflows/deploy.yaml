@@ -54,7 +54,5 @@ jobs:
           --region us-central1 \
           --allow-unauthenticated \
           --service-account trunk-runtime@binarygarden.iam.gserviceaccount.com \
-          --clear-cloudsql-instances \
-          --clear-secrets \
           --cpu-throttling \
           --set-env-vars "AUTH_SERVICE_URL=${{ secrets.AUTH_SERVICE_URL }}"

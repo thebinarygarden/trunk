@@ -117,6 +117,11 @@
         "offline_access": "mantener tu sesión sin volver a preguntar"
       }
     },
+    "requestAccess": {
+      "title": "{app} es solo con invitación",
+      "note": "{email} aún no está en la lista. pide una invitación a quien te habló de {app} y vuelve a iniciar sesión.",
+      "anApp": "esta app"
+    },
     "errors": {
       "generic": "algo salió mal.",
       "INVALID_EMAIL_OR_PASSWORD": "correo o contraseña incorrectos.",
@@ -145,7 +150,21 @@
     "copySecret": "copia el secreto ahora — no se vuelve a mostrar",
     "clientId": "id de cliente",
     "clientSecret": "secreto de cliente",
-    "create": "crear cliente"
+    "create": "crear cliente",
+    "inviteOnly": "solo con invitación",
+    "inviteOnlyNote": "solo los correos invitados pueden entrar a esta app",
+    "invitations": "invitaciones",
+    "invitationsFor": "invitaciones · {app}",
+    "noInvitations": "aún no hay nadie invitado.",
+    "inviteEmail": "correo a invitar",
+    "invite": "invitar",
+    "revoke": "revocar",
+    "backToClients": "todos los clientes",
+    "status": {
+      "invited": "invitado",
+      "active": "activo",
+      "revoked": "revocado"
+    }
   },
   "legal": {
     "privacy": "privacidad · binary garden",

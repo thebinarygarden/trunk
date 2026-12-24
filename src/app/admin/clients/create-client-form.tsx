@@ -38,6 +38,11 @@ export function CreateClientForm({ t }: { t: Dict }) {
         label={t.admin.publicClient}
         description={t.admin.publicClientNote}
       />
+      <Checkbox
+        name="inviteOnly"
+        label={t.admin.inviteOnly}
+        description={t.admin.inviteOnlyNote}
+      />
       {state.error && <p className="auth-error">{state.error}</p>}
       {state.clientId && (
         <div className="col" style={{ gap: 'var(--space-3)' }}>

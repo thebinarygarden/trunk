@@ -1,6 +1,6 @@
 'use server';
 import { refresh } from 'next/cache';
-import { createOAuthClient } from '@/lib/auth-service';
+import { createOAuthClient, inviteToApp, revokeGrant } from '@/lib/auth-service';
 
 export type CreateClientState = { clientId?: string; clientSecret?: string; error?: string };
 
@@ -14,6 +14,7 @@ export async function createClient(_prev: CreateClientState, form: FormData): Pr
             client_name: String(form.get('name')),
             redirect_uris: String(form.get('redirectUris')).split(/\s+/).filter(Boolean),
             skip_consent: form.get('firstParty') === 'on',
+            ...(form.get('inviteOnly') === 'on' ? { metadata: { access: 'invite' } } : {}),
             ...(publicClient
                 ? { token_endpoint_auth_method: 'none', require_pkce: true, application_type: 'native' }
                 : {}),
@@ -23,4 +24,14 @@ export async function createClient(_prev: CreateClientState, form: FormData): Pr
     } catch (error) {
         return { error: error instanceof Error ? error.message : 'Could not create client.' };
     }
+}
+
+export async function invite(clientId: string, form: FormData) {
+    await inviteToApp(clientId, String(form.get('email')));
+    refresh();
+}
+
+export async function revoke(id: string) {
+    await revokeGrant(id);
+    refresh();
 }

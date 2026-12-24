@@ -4,7 +4,7 @@ export function PrivacyContent() {
   return (
     <>
       <h1>política de privacidad</h1>
-      <p className="legal-updated">última actualización: 17 de octubre de 2026</p>
+      <p className="legal-updated">última actualización: 23 de diciembre de 2026</p>
       <p className="legal-updated">
         esta es una traducción. si difiere de la{' '}
         <span lang="en">versión en inglés</span>, la versión en inglés es la que
@@ -83,16 +83,16 @@ export function PrivacyContent() {
 
       <h2>cuánto tiempo los guardamos</h2>
       <p>
-        la información de tu cuenta se queda hasta que nos pidas borrar tu
-        cuenta. las sesiones caducan solas, y los enlaces de verificación y de
+        la información de tu cuenta se queda hasta que borres tu cuenta. las
+        sesiones caducan solas, y los enlaces de verificación y de
         restablecimiento dejan de funcionar poco después de enviarse.
       </p>
 
       <h2>tus opciones</h2>
       <p>
-        puedes cerrar sesión y quitar llaves de acceso desde tu{' '}
-        <Link href="/account">página de cuenta</Link>. para obtener una copia de
-        tus datos o borrar tu cuenta, contáctanos y lo haremos.
+        puedes cerrar sesión, quitar llaves de acceso y borrar tu cuenta desde
+        tu <Link href="/account">página de cuenta</Link>. para obtener una copia
+        de tus datos, contáctanos y te la enviaremos.
       </p>
 
       <h2>menores</h2>
