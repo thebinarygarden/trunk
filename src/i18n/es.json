@@ -81,10 +81,27 @@
       "passkeys": "llaves de acceso",
       "passkey": "llave de acceso",
       "remove": "quitar",
-      "noPasskeys": "inicia sesión con face id, touch id o una llave de seguridad.",
       "addPasskey": "añadir una llave de acceso",
       "addFailed": "no se pudo añadir la llave de acceso.",
-      "signOut": "cerrar sesión"
+      "signOut": "cerrar sesión",
+      "save": "guardar",
+      "saved": "guardado",
+      "saveFailed": "no se pudo guardar.",
+      "passkeysNote": "inicia sesión con face id, touch id o una llave de seguridad.",
+      "noPasskeys": "aún no hay llaves de acceso.",
+      "admin": "administración",
+      "adminNote": "registra las apps que inician sesión con binary garden.",
+      "delete": {
+        "title": "eliminar cuenta",
+        "note": "elimina la cuenta, sus métodos de inicio de sesión y llaves de acceso. no se puede deshacer.",
+        "button": "eliminar cuenta",
+        "confirmTitle": "¿eliminar esta cuenta?",
+        "confirmNote": "se envía un enlace de confirmación a {email}. al abrirlo se elimina la cuenta.",
+        "cancel": "cancelar",
+        "send": "enviar el enlace",
+        "sent": "se envió un enlace de confirmación a {email}. ábrelo para eliminar la cuenta.",
+        "failed": "no se pudo iniciar la eliminación."
+      }
     },
     "consent": {
       "title": "¿permitir a {app}?",
