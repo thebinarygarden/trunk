@@ -284,6 +284,12 @@
   width: 100%;
   grid-template-columns: minmax(0, 1fr);
 }
+/* sign out, add a passkey and delete account share one width, centered */
+.account-profile > .fl-btn,
+.account-body > .fl-btn {
+  min-width: 13rem;
+  justify-self: center;
+}
 /* the name field with its save button beside it */
 .account-name {
   display: flex;
