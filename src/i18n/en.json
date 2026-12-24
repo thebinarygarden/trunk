@@ -81,10 +81,30 @@
       "passkeys": "passkeys",
       "passkey": "passkey",
       "remove": "remove",
-      "noPasskeys": "sign in with face id, touch id, or a security key.",
       "addPasskey": "add a passkey",
       "addFailed": "could not add passkey.",
-      "signOut": "sign out"
+      "signOut": "sign out",
+      "profile": "profile",
+      "save": "save",
+      "saved": "saved",
+      "saveFailed": "could not save.",
+      "passkeysNote": "sign in with face id, touch id, or a security key.",
+      "noPasskeys": "no passkeys yet.",
+      "admin": "admin",
+      "adminNote": "register the apps that sign in through binary garden.",
+      "session": "session",
+      "signedInAs": "signed in as {email}",
+      "delete": {
+        "title": "delete account",
+        "note": "removes the account, its sign-in methods and passkeys. this can't be undone.",
+        "button": "delete account",
+        "confirmTitle": "delete this account?",
+        "confirmNote": "a confirmation link goes to {email}. opening it deletes the account.",
+        "cancel": "cancel",
+        "send": "email the link",
+        "sent": "sent a confirmation link to {email}. open it to delete the account.",
+        "failed": "could not start the deletion."
+      }
     },
     "consent": {
       "title": "allow {app}?",
