@@ -39,6 +39,11 @@ export function PrivacyContent() {
           <b>apps que permites:</b> qué apps has dejado usar tu cuenta de binary
           garden, y qué permitiste ver a cada una.
         </li>
+        <li>
+          <b>invitaciones:</b> algunas apps son solo con invitación. si te
+          invitan a una, guardamos el correo invitado, incluso antes de que
+          tengas una cuenta.
+        </li>
       </ul>
 
       <h2>inicio de sesión con google, github y apple</h2>
