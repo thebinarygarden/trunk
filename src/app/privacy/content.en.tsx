@@ -4,7 +4,7 @@ export function PrivacyContent() {
   return (
     <>
       <h1>privacy policy</h1>
-      <p className="legal-updated">last updated october 17, 2026</p>
+      <p className="legal-updated">last updated december 23, 2026</p>
 
       <p>
         binary garden is a community that builds free, open source software. this
@@ -32,6 +32,11 @@ export function PrivacyContent() {
         <li>
           <b>apps you allow:</b> which apps you&apos;ve let use your binary garden
           account, and what you allowed each one to see.
+        </li>
+        <li>
+          <b>invitations:</b> some apps are invite-only. if you&apos;re invited
+          to one, we keep the invited email address, even before you have an
+          account.
         </li>
       </ul>
 
@@ -75,16 +80,16 @@ export function PrivacyContent() {
 
       <h2>how long we keep it</h2>
       <p>
-        your account information stays until you ask us to delete your account.
+        your account information stays until you delete your account.
         sessions expire on their own, and verification and reset links stop
         working shortly after they&apos;re sent.
       </p>
 
       <h2>your choices</h2>
       <p>
-        you can sign out and remove passkeys from your{' '}
-        <Link href="/account">account page</Link>. to get a copy of your data or
-        delete your account, contact us and we&apos;ll do it.
+        you can sign out, remove passkeys and delete your account from your{' '}
+        <Link href="/account">account page</Link>. to get a copy of your data,
+        contact us and we&apos;ll send it.
       </p>
 
       <h2>children</h2>

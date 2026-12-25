@@ -12,10 +12,10 @@
     "unsync:flora": "pnpm install --force"
   },
   "dependencies": {
-    "@better-auth/oauth-provider": "^1.7.4",
-    "@better-auth/passkey": "^1.7.4",
+    "@better-auth/oauth-provider": "^1.7.32",
+    "@better-auth/passkey": "^1.7.32",
     "@binarygarden/flora": "^0.1.9",
-    "better-auth": "^1.7.4",
+    "better-auth": "^1.7.32",
     "next": "16.3.5",
     "react": "19.3.0",
     "react-dom": "19.3.0"
