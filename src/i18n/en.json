@@ -142,6 +142,8 @@
     "register": "register an app",
     "appName": "app name",
     "redirectUris": "redirect uris",
+    "resource": "api resource",
+    "resourceNote": "optional. the api this app calls; its access tokens are issued for it",
     "spaceSeparated": "space-separated",
     "firstParty": "first-party binary garden app",
     "firstPartyNote": "skips the consent screen",

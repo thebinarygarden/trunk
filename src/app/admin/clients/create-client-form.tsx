@@ -27,6 +27,12 @@ export function CreateClientForm({ t }: { t: Dict }) {
         hint={t.admin.spaceSeparated}
         required
       />
+      <Input
+        label={t.admin.resource}
+        name="resource"
+        placeholder="https://occam.binarygarden.com"
+        hint={t.admin.resourceNote}
+      />
       <Checkbox
         name="firstParty"
         defaultChecked

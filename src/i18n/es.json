@@ -142,6 +142,8 @@
     "register": "registrar una app",
     "appName": "nombre de la app",
     "redirectUris": "uris de redirección",
+    "resource": "recurso de api",
+    "resourceNote": "opcional. la api que usa esta app; sus tokens de acceso se emiten para ella",
     "spaceSeparated": "separadas por espacios",
     "firstParty": "app propia de binary garden",
     "firstPartyNote": "se salta la pantalla de consentimiento",
