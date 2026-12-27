@@ -141,6 +141,14 @@ export const getSocialProviders = () =>
 
 export const getOAuthClients = () => internal<OAuthClient[]>('/oauth-clients');
 
+export interface ApiResource {
+  identifier: string;
+  name: string;
+}
+
+/** The APIs a client can be allowed to call. */
+export const getApiResources = () => internal<ApiResource[]>('/resources');
+
 export const createOAuthClient = (client: Record<string, unknown>) =>
   internal<OAuthClient>('/oauth-clients', client);
 

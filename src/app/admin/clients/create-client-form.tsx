@@ -6,9 +6,16 @@ import {
   createClient,
   type CreateClientState,
 } from '@/app/admin/clients/actions';
+import type { ApiResource } from '@/lib/auth-service';
 import type { Dict } from '@/lib/i18n';
 
-export function CreateClientForm({ t }: { t: Dict }) {
+export function CreateClientForm({
+  t,
+  resources,
+}: {
+  t: Dict;
+  resources: ApiResource[];
+}) {
   const [state, action, pending] = useActionState<CreateClientState, FormData>(
     createClient,
     {}
@@ -27,12 +34,6 @@ export function CreateClientForm({ t }: { t: Dict }) {
         hint={t.admin.spaceSeparated}
         required
       />
-      <Input
-        label={t.admin.resource}
-        name="resource"
-        placeholder="https://occam.binarygarden.com"
-        hint={t.admin.resourceNote}
-      />
       <Checkbox
         name="firstParty"
         defaultChecked
@@ -49,6 +50,15 @@ export function CreateClientForm({ t }: { t: Dict }) {
         label={t.admin.inviteOnly}
         description={t.admin.inviteOnlyNote}
       />
+      {resources.map((resource) => (
+        <Checkbox
+          key={resource.identifier}
+          name="resources"
+          value={resource.identifier}
+          label={t.admin.callsApi.replace('{api}', resource.name)}
+          description={t.admin.callsApiNote}
+        />
+      ))}
       {state.error && <p className="auth-error">{state.error}</p>}
       {state.clientId && (
         <div className="col" style={{ gap: 'var(--space-3)' }}>

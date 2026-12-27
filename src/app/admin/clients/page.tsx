@@ -3,7 +3,11 @@ import { notFound } from 'next/navigation';
 import { Card } from '@binarygarden/flora/ui';
 import { AuthCard } from '@/components/auth/auth-card';
 import { CreateClientForm } from '@/app/admin/clients/create-client-form';
-import { getOAuthClients, getSession } from '@/lib/auth-service';
+import {
+  getApiResources,
+  getOAuthClients,
+  getSession,
+} from '@/lib/auth-service';
 import { getI18n } from '@/lib/i18n';
 import { withAuthService } from '@/components/auth/with-auth-service';
 
@@ -12,7 +16,10 @@ export default withAuthService(async function ClientsPage() {
   const session = await getSession();
   if (!session?.isAdmin) notFound();
 
-  const clients = await getOAuthClients();
+  const [clients, resources] = await Promise.all([
+    getOAuthClients(),
+    getApiResources(),
+  ]);
   const { t } = await getI18n();
 
   return (
@@ -40,7 +47,7 @@ export default withAuthService(async function ClientsPage() {
             </Card>
           ))}
         </div>
-        <CreateClientForm t={t} />
+        <CreateClientForm t={t} resources={resources ?? []} />
       </div>
     </AuthCard>
   );

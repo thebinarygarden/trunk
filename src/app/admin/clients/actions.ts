@@ -10,13 +10,13 @@ export async function createClient(_prev: CreateClientState, form: FormData): Pr
         // A public client (desktop/mobile app) cannot keep a secret, so it gets none and
         // must use PKCE; the provider then ignores the port on loopback redirect uris.
         const publicClient = form.get('publicClient') === 'on';
-        // An app that calls an api names it here, so its access tokens are issued for that api.
-        const resource = String(form.get('resource') ?? '').trim();
+        // The apis ticked on the form; the app's access tokens can be issued for them.
+        const resources = form.getAll('resources').map(String);
         const client = await createOAuthClient({
             client_name: String(form.get('name')),
             redirect_uris: String(form.get('redirectUris')).split(/\s+/).filter(Boolean),
             grant_types: ['authorization_code', 'refresh_token'],
-            ...(resource ? { resources: [resource] } : {}),
+            ...(resources.length ? { resources } : {}),
             skip_consent: form.get('firstParty') === 'on',
             ...(form.get('inviteOnly') === 'on' ? { metadata: { access: 'invite' } } : {}),
             ...(publicClient
