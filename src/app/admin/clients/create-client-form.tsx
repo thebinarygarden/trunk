@@ -6,7 +6,7 @@ import {
   createClient,
   type CreateClientState,
 } from '@/app/admin/clients/actions';
-import { ClientFields } from '@/app/admin/clients/client-fields';
+import { ClientFields, WithInfo } from '@/app/admin/clients/client-fields';
 import type { ApiResource } from '@/lib/auth-service';
 import type { Dict } from '@/lib/i18n';
 
@@ -28,11 +28,13 @@ export function CreateClientForm({
         {t.admin.register}
       </h2>
       <ClientFields t={t} resources={resources} />
-      <Checkbox
-        name="publicClient"
-        label={t.admin.publicClient}
-        description={t.admin.publicClientNote}
-      />
+      <WithInfo info={t.admin.info.publicClient} label={t.admin.about}>
+        <Checkbox
+          name="publicClient"
+          label={t.admin.publicClient}
+          description={t.admin.publicClientNote}
+        />
+      </WithInfo>
       {state.error && <p className="auth-error">{state.error}</p>}
       {state.clientId && (
         <div className="col" style={{ gap: 'var(--space-3)' }}>
