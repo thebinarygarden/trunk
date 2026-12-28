@@ -8,6 +8,7 @@ import {
   getOAuthClients,
   getSession,
 } from '@/lib/auth-service';
+import { format } from '@/lib/format';
 import { getI18n } from '@/lib/i18n';
 import { withAuthService } from '@/components/auth/with-auth-service';
 
@@ -21,6 +22,10 @@ export default withAuthService(async function ClientsPage() {
     getApiResources(),
   ]);
   const { t } = await getI18n();
+  const apiNames = (identifiers: string[]) =>
+    identifiers
+      .map((id) => resources.find((r) => r.identifier === id)?.name ?? id)
+      .join(', ');
 
   return (
     <AuthCard title={t.admin.title}>
@@ -28,7 +33,9 @@ export default withAuthService(async function ClientsPage() {
         <div className="col" style={{ gap: 'var(--space-2)' }}>
           {clients?.map((client) => (
             <Card key={client.client_id} variant="sunken" padding="sm">
-              <div style={{ font: 'var(--type-small)', wordBreak: 'break-all' }}>
+              <div
+                style={{ font: 'var(--type-small)', wordBreak: 'break-all' }}
+              >
                 <div style={{ fontWeight: 'var(--weight-medium)' }}>
                   {client.client_name ?? t.admin.unnamed}
                 </div>
@@ -38,16 +45,38 @@ export default withAuthService(async function ClientsPage() {
                 <div style={{ color: 'var(--text-faint)' }}>
                   {client.redirect_uris.join(', ')}
                 </div>
-                {client.access === 'invite' && (
-                  <Link href={`/admin/clients/${client.client_id}`}>
-                    {t.admin.invitations}
-                  </Link>
+                {client.resources.length > 0 && (
+                  <div style={{ color: 'var(--text-faint)' }}>
+                    {format(t.admin.canCall, {
+                      apis: apiNames(client.resources),
+                    })}
+                  </div>
                 )}
+                <Link href={`/admin/clients/${client.client_id}`}>
+                  {client.access === 'invite'
+                    ? t.admin.editAndInvitations
+                    : t.admin.edit}
+                </Link>
               </div>
             </Card>
           ))}
         </div>
-        <CreateClientForm t={t} resources={resources ?? []} />
+        <CreateClientForm t={t} resources={resources} />
+        <div className="col" style={{ gap: 'var(--space-2)' }}>
+          <h2 className="auth-title" style={{ margin: 0 }}>
+            {t.admin.apis}
+          </h2>
+          <p className="auth-note">{t.admin.apisNote}</p>
+          <ul className="auth-list">
+            {resources.map((resource) => (
+              <li key={resource.identifier}>
+                <span style={{ wordBreak: 'break-all' }}>
+                  {resource.name} · {resource.identifier}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </AuthCard>
   );

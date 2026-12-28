@@ -1,19 +1,20 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button, Input } from '@binarygarden/flora/form';
-import { invite, revoke } from '@/app/admin/clients/actions';
+import { invite, revoke, updateClient } from '@/app/admin/clients/actions';
+import { ClientFields } from '@/app/admin/clients/client-fields';
 import { AuthCard } from '@/components/auth/auth-card';
 import { withAuthService } from '@/components/auth/with-auth-service';
 import {
+  getApiResources,
   getGrants,
-  getOAuthClientPublic,
+  getOAuthClients,
   getSession,
 } from '@/lib/auth-service';
-import { format } from '@/lib/format';
 import { getI18n } from '@/lib/i18n';
 
-// Who may sign in to one invite-only app.
-export default withAuthService(async function InvitationsPage({
+// One client's settings, and who is invited when it is invite-only.
+export default withAuthService(async function ClientPage({
   params,
 }: {
   params: Promise<{ clientId: string }>;
@@ -22,19 +23,44 @@ export default withAuthService(async function InvitationsPage({
   if (!session?.isAdmin) notFound();
 
   const { clientId } = await params;
-  const [client, grants] = await Promise.all([
-    getOAuthClientPublic(clientId),
-    getGrants(clientId),
+  const [clients, resources] = await Promise.all([
+    getOAuthClients(),
+    getApiResources(),
   ]);
+  const client = clients.find((c) => c.client_id === clientId);
+  if (!client) notFound();
+  const inviteOnly = client.access === 'invite';
+  const grants = inviteOnly ? await getGrants(clientId) : [];
   const { t } = await getI18n();
-  const app = client.client_name ?? t.admin.unnamed;
 
   return (
-    <AuthCard title={format(t.admin.invitationsFor, { app })}>
+    <AuthCard title={client.client_name ?? t.admin.unnamed}>
       <div className="col" style={{ gap: 'var(--space-6)' }}>
         <Link href="/admin/clients" className="auth-note">
           {t.admin.backToClients}
         </Link>
+        <form action={updateClient.bind(null, clientId)} className="auth-form">
+          <ClientFields t={t} resources={resources} client={client} />
+          <p className="auth-note">
+            {client.token_endpoint_auth_method === 'none'
+              ? t.admin.isPublic
+              : t.admin.isConfidential}
+          </p>
+          <Button type="submit" className="full">
+            {t.admin.save}
+          </Button>
+        </form>
+        {inviteOnly && <Invitations />}
+      </div>
+    </AuthCard>
+  );
+
+  function Invitations() {
+    return (
+      <>
+        <h2 className="auth-title" style={{ margin: 0 }}>
+          {t.admin.invitations}
+        </h2>
         {grants.length ? (
           <ul className="auth-list">
             {grants.map((grant) => (
@@ -66,7 +92,7 @@ export default withAuthService(async function InvitationsPage({
             {t.admin.invite}
           </Button>
         </form>
-      </div>
-    </AuthCard>
-  );
+      </>
+    );
+  }
 });

@@ -68,18 +68,24 @@ export async function authFetch(
 ): Promise<Response> {
   const idToken = await identityToken();
   // `authorization` is left for OAuth clients' own credentials.
-  if (idToken) init.headers.set('x-serverless-authorization', `Bearer ${idToken}`);
+  if (idToken)
+    init.headers.set('x-serverless-authorization', `Bearer ${idToken}`);
   const url = new URL(path, authUrl());
   const client = url.protocol === 'https:' ? https : http;
   return new Promise((resolve, reject) => {
     const request = client.request(
       url,
-      { method: init.method ?? 'GET', headers: Object.fromEntries(init.headers) },
+      {
+        method: init.method ?? 'GET',
+        headers: Object.fromEntries(init.headers),
+      },
       (answer) => {
         const answered = new Headers();
         for (const [name, value] of Object.entries(answer.headers)) {
           // connection headers are not passed on
-          if (['connection', 'keep-alive', 'transfer-encoding'].includes(name)) {
+          if (
+            ['connection', 'keep-alive', 'transfer-encoding'].includes(name)
+          ) {
             continue;
           }
           // one header per value, for Set-Cookie
@@ -97,7 +103,11 @@ export async function authFetch(
       }
     );
     request.on('error', () => reject(new AuthServiceDown()));
-    request.end(init.body === undefined ? undefined : Buffer.from(init.body as ArrayBuffer));
+    request.end(
+      init.body === undefined
+        ? undefined
+        : Buffer.from(init.body as ArrayBuffer)
+    );
   });
 }
 
@@ -130,6 +140,12 @@ export interface OAuthClient {
   redirect_uris: string[];
   /** 'invite' when only invited emails may sign in */
   access?: string;
+  /** first-party: no consent screen */
+  skip_consent?: boolean;
+  /** 'none' for a public client */
+  token_endpoint_auth_method?: string;
+  /** identifiers of the APIs it can call */
+  resources: string[];
 }
 
 /** The visitor's session, or null when signed out. One call per render. */
@@ -151,6 +167,18 @@ export const getApiResources = () => internal<ApiResource[]>('/resources');
 
 export const createOAuthClient = (client: Record<string, unknown>) =>
   internal<OAuthClient>('/oauth-clients', client);
+
+/** Changes a client's settings and the APIs it can call. */
+export const updateOAuthClient = (
+  clientId: string,
+  update: Record<string, unknown>,
+  resources: string[]
+) =>
+  internal<{ ok: true }>('/oauth-clients/update', {
+    client_id: clientId,
+    update,
+    resources,
+  });
 
 /** What the consent page may show about an app. */
 export const getOAuthClientPublic = (clientId: string) =>
