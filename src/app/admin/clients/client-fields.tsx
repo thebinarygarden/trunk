@@ -1,6 +1,5 @@
 import { Checkbox, Input } from '@binarygarden/flora/form';
 import type { ApiResource, OAuthClient } from '@/lib/auth-service';
-import { format } from '@/lib/format';
 import type { Dict } from '@/lib/i18n';
 
 // The settings a client can have at registration and afterwards.
@@ -19,6 +18,7 @@ export function ClientFields({
         label={t.admin.appName}
         name="name"
         placeholder="flora"
+        hint={t.admin.appNameNote}
         defaultValue={client?.client_name}
         required
       />
@@ -26,7 +26,7 @@ export function ClientFields({
         label={t.admin.redirectUris}
         name="redirectUris"
         placeholder="https://flora.app/api/auth/callback/binarygarden"
-        hint={t.admin.spaceSeparated}
+        hint={t.admin.redirectUrisNote}
         defaultValue={client?.redirect_uris.join(' ')}
         required
       />
@@ -42,16 +42,22 @@ export function ClientFields({
         label={t.admin.inviteOnly}
         description={t.admin.inviteOnlyNote}
       />
-      {resources.map((resource) => (
-        <Checkbox
-          key={resource.identifier}
-          name="resources"
-          value={resource.identifier}
-          defaultChecked={client?.resources.includes(resource.identifier)}
-          label={format(t.admin.callsApi, { api: resource.name })}
-          description={t.admin.callsApiNote}
-        />
-      ))}
+      {resources.length > 0 && (
+        <fieldset className="auth-group">
+          <legend className="fl-label">{t.admin.apis}</legend>
+          <span className="fl-hint">{t.admin.apisNote}</span>
+          {resources.map((resource) => (
+            <Checkbox
+              key={resource.identifier}
+              name="resources"
+              value={resource.identifier}
+              defaultChecked={client?.resources.includes(resource.identifier)}
+              label={resource.name}
+              description={resource.identifier}
+            />
+          ))}
+        </fieldset>
+      )}
     </>
   );
 }

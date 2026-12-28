@@ -62,21 +62,6 @@ export default withAuthService(async function ClientsPage() {
           ))}
         </div>
         <CreateClientForm t={t} resources={resources} />
-        <div className="col" style={{ gap: 'var(--space-2)' }}>
-          <h2 className="auth-title" style={{ margin: 0 }}>
-            {t.admin.apis}
-          </h2>
-          <p className="auth-note">{t.admin.apisNote}</p>
-          <ul className="auth-list">
-            {resources.map((resource) => (
-              <li key={resource.identifier}>
-                <span style={{ wordBreak: 'break-all' }}>
-                  {resource.name} · {resource.identifier}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </AuthCard>
   );

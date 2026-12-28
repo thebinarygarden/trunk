@@ -188,6 +188,13 @@
   display: grid;
   gap: var(--space-4);
 }
+.auth-group {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
 .auth-divider {
   display: flex;
   align-items: center;
