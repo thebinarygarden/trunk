@@ -188,6 +188,50 @@
   display: grid;
   gap: var(--space-4);
 }
+.auth-group {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.auth-group legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+/* a form field with an info icon to its right */
+.info-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: start;
+}
+.info-button {
+  display: inline-flex;
+  padding: var(--space-1);
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: help;
+}
+.info-button:hover,
+.info-button:focus-visible {
+  color: var(--text);
+}
+/* the explanation wraps and opens leftward so it stays inside the card */
+.info-row .fl-tip {
+  left: auto;
+  right: 0;
+  width: 280px;
+  white-space: normal;
+  text-align: left;
+  transform: translateY(4px);
+}
+.info-row .fl-tipwrap:hover .fl-tip,
+.info-row .fl-tipwrap:focus-within .fl-tip {
+  transform: none;
+}
 .auth-divider {
   display: flex;
   align-items: center;

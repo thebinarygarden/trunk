@@ -1,6 +1,6 @@
 # trunk
 
-The codebase that runs on `binarygarden.com`: the Binary Garden site and central auth server. Built with Next.js, React and [Flora](https://www.npmjs.com/package/@binarygarden/flora) (`@binarygarden/flora`) for theming and UI components.
+The codebase that runs on `binarygarden.com`: the Binary Garden site, and the sign-in, account and admin pages that every Binary Garden app signs in through. The auth server itself is the private `auth` service. Built with Next.js, React and [Flora](https://www.npmjs.com/package/@binarygarden/flora) (`@binarygarden/flora`) for theming and UI components.
 
 ## Getting Started
 
