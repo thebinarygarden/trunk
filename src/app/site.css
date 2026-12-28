@@ -210,7 +210,8 @@
   display: inline-flex;
   padding: var(--space-1);
   border: 0;
-  background: none;
+  appearance: none;
+  background: transparent;
   color: var(--text-faint);
   cursor: help;
 }

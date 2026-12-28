@@ -173,8 +173,6 @@
     "spaceSeparated": "space-separated",
     "about": "about this setting",
     "info": {
-      "appName": "shown to people on the consent and request-access screens",
-      "redirectUris": "where the app is sent back to after sign-in. only these exact addresses are accepted",
       "firstParty": "one of our own apps: people sign in without being asked to approve sharing their profile. leave off for an app made by someone else",
       "publicClient": "an app on someone's device, which cannot keep a secret. it gets no client secret and must use pkce, and the port on a 127.0.0.1 redirect may vary. leave off for a website with a server",
       "inviteOnly": "only emails you invite can sign in to this app. everyone else is sent to a request-access page",

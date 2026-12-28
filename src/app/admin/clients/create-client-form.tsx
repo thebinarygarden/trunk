@@ -27,14 +27,15 @@ export function CreateClientForm({
       <h2 className="auth-title" style={{ margin: 0 }}>
         {t.admin.register}
       </h2>
-      <ClientFields t={t} resources={resources} />
-      <WithInfo info={t.admin.info.publicClient} label={t.admin.about}>
-        <Checkbox
-          name="publicClient"
-          label={t.admin.publicClient}
-          description={t.admin.publicClientNote}
-        />
-      </WithInfo>
+      <ClientFields t={t} resources={resources}>
+        <WithInfo info={t.admin.info.publicClient} label={t.admin.about}>
+          <Checkbox
+            name="publicClient"
+            label={t.admin.publicClient}
+            description={t.admin.publicClientNote}
+          />
+        </WithInfo>
+      </ClientFields>
       {state.error && <p className="auth-error">{state.error}</p>}
       {state.clientId && (
         <div className="col" style={{ gap: 'var(--space-3)' }}>

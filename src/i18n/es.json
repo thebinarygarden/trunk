@@ -173,8 +173,6 @@
     "spaceSeparated": "separadas por espacios",
     "about": "sobre esta opción",
     "info": {
-      "appName": "se muestra en las pantallas de consentimiento y de solicitud de acceso",
-      "redirectUris": "a dónde vuelve la app después de iniciar sesión. solo se aceptan estas direcciones exactas",
       "firstParty": "una app nuestra: la gente entra sin que se le pida aprobar compartir su perfil. déjalo sin marcar para apps hechas por otros",
       "publicClient": "una app en el dispositivo de alguien, que no puede guardar un secreto. no recibe secreto de cliente y debe usar pkce, y el puerto de una redirección a 127.0.0.1 puede variar. déjalo sin marcar para un sitio web con servidor",
       "inviteOnly": "solo los correos que invites pueden entrar a esta app. los demás van a una página de solicitud de acceso",

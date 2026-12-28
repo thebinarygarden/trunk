@@ -32,32 +32,31 @@ export function ClientFields({
   t,
   resources,
   client,
+  children,
 }: {
   t: Dict;
   resources: ApiResource[];
   client?: OAuthClient;
+  /** more settings, placed above the api list */
+  children?: ReactNode;
 }) {
   return (
     <>
-      <WithInfo info={t.admin.info.appName} label={t.admin.about}>
-        <Input
-          label={t.admin.appName}
-          name="name"
-          placeholder="flora"
-          defaultValue={client?.client_name}
-          required
-        />
-      </WithInfo>
-      <WithInfo info={t.admin.info.redirectUris} label={t.admin.about}>
-        <Input
-          label={t.admin.redirectUris}
-          name="redirectUris"
-          placeholder="https://flora.app/api/auth/callback/binarygarden"
-          hint={t.admin.spaceSeparated}
-          defaultValue={client?.redirect_uris.join(' ')}
-          required
-        />
-      </WithInfo>
+      <Input
+        label={t.admin.appName}
+        name="name"
+        placeholder="flora"
+        defaultValue={client?.client_name}
+        required
+      />
+      <Input
+        label={t.admin.redirectUris}
+        name="redirectUris"
+        placeholder="https://flora.app/api/auth/callback/binarygarden"
+        hint={t.admin.spaceSeparated}
+        defaultValue={client?.redirect_uris.join(' ')}
+        required
+      />
       <WithInfo info={t.admin.info.firstParty} label={t.admin.about}>
         <Checkbox
           name="firstParty"
@@ -74,6 +73,7 @@ export function ClientFields({
           description={t.admin.inviteOnlyNote}
         />
       </WithInfo>
+      {children}
       {resources.length > 0 && (
         <WithInfo info={t.admin.info.apis} label={t.admin.about}>
           <fieldset className="auth-group">
