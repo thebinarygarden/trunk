@@ -16,6 +16,12 @@ const hanken = Hanken_Grotesk({
 export const metadata: Metadata = {
   title: 'binary garden',
   description: 'simul sumus plus',
+  icons: {
+    icon: [
+      { url: '/icon-light.png', type: 'image/png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark.png', type: 'image/png', media: '(prefers-color-scheme: dark)' },
+    ],
+  },
 };
 
 export default async function RootLayout({
